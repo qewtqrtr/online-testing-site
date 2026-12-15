@@ -1,0 +1,5 @@
+{% extends "base.html" %}
+{% block title %}{{ test.title }} — TestPoint{% endblock %}
+{% block body %}
+<div class="simple-page"><a class="back-link" href="{{ url_for('dashboard') }}">← Назад</a><section class="form-card"><span class="eyebrow">ИНФОРМАЦИЯ О ТЕСТЕ</span><h1>{{ test.title }}</h1><p>{{ test.description }}</p><div class="detail-meta"><span>◷ {{ test.duration }} минут</span><span>☷ {{ test.questions|length }} вопросов</span></div><h3>Перед началом</h3><p class="muted">Внимательно прочитайте вопросы и выберите один правильный ответ. После отправки ответов система автоматически рассчитает результат.</p>{% if logged_user.role == 'student' %}<a class="btn" href="{{ url_for('take_test', test_id=test.id) }}">Начать тестирование →</a>{% else %}<span class="status-tag">Предпросмотр администратора</span>{% endif %}</section></div>
+{% endblock %}

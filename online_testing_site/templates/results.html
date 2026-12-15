@@ -1,0 +1,5 @@
+{% extends "base.html" %}
+{% block title %}Все результаты — TestPoint{% endblock %}
+{% block body %}
+<div class="simple-page wide"><a class="back-link" href="{{ url_for('dashboard') }}">← Назад к панели</a><section class="form-card"><span class="eyebrow">АНАЛИТИКА</span><h1>Результаты тестирования</h1><div class="table-card"><table><thead><tr><th>Студент</th><th>Тест</th><th>Баллы</th><th>Процент</th><th>Дата</th></tr></thead><tbody>{% for a in attempts %}<tr><td>{{ a.user.name }}</td><td>{{ a.test.title }}</td><td>{{ a.score }}/{{ a.total }}</td><td>{{ ((a.score / a.total * 100)|round|int) if a.total else 0 }}%</td><td>{{ a.created_at.strftime('%d.%m.%Y %H:%M') }}</td></tr>{% else %}<tr><td colspan="5" class="empty-cell">Результатов пока нет.</td></tr>{% endfor %}</tbody></table></div></section></div>
+{% endblock %}

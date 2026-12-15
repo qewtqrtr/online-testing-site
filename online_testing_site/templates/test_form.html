@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Создание теста — TestPoint{% endblock %}
+{% block body %}
+<div class="simple-page"><a class="back-link" href="{{ url_for('dashboard') }}">← Назад к панели</a><section class="form-card"><span class="eyebrow">НОВЫЙ ТЕСТ</span><h1>Создание теста</h1><p class="muted">Заполните информацию и добавьте вопросы. Для каждого вопроса укажите варианты ответа, по одному на строку, и номер правильного варианта (начиная с 0).</p>
+<form method="post"><label>Название теста<input name="title" required placeholder="Например, Основы программирования"></label><label>Описание<textarea name="description" rows="3" placeholder="Краткое описание теста"></textarea></label><label>Время прохождения (минуты)<input type="number" name="duration" min="1" value="20"></label>
+<div id="questions"><div class="question-editor"><h3>Вопрос 1</h3><label>Текст вопроса<input name="question" required placeholder="Введите вопрос"></label><label>Варианты ответа (каждый с новой строки)<textarea name="options" rows="4" required placeholder="Первый вариант&#10;Второй вариант&#10;Третий вариант"></textarea></label><label>Номер правильного варианта<input name="correct" type="number" min="0" value="0"></label></div></div>
+<button class="btn btn-outline" type="button" onclick="addQuestion()">＋ Добавить вопрос</button><button class="btn full form-submit" type="submit">Сохранить и опубликовать тест →</button></form></section></div>
+<script>
+let questionNo = 1;
+function addQuestion() {
+ questionNo++;
+ const box = document.createElement('div');
+ box.className = 'question-editor';
+ box.innerHTML = `<h3>Вопрос ${questionNo}</h3><label>Текст вопроса<input name="question" required placeholder="Введите вопрос"></label><label>Варианты ответа (каждый с новой строки)<textarea name="options" rows="4" required placeholder="Первый вариант&#10;Второй вариант&#10;Третий вариант"></textarea></label><label>Номер правильного варианта<input name="correct" type="number" min="0" value="0"></label>`;
+ document.getElementById('questions').appendChild(box);
+}
+</script>
+{% endblock %}

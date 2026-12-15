@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}TestPoint — онлайн-тестирование{% endblock %}
+{% block body %}
+<main class="landing">
+  <nav class="landing-nav"><a class="brand" href="/"><span class="brand-mark">✓</span> TestPoint</a><div><a class="nav-link" href="{{ url_for('login') }}">Войти</a><a class="btn btn-small" href="{{ url_for('register') }}">Регистрация</a></div></nav>
+  <section class="hero">
+    <div class="hero-copy"><span class="eyebrow">ПЛАТФОРМА ДЛЯ ОБУЧЕНИЯ</span><h1>Проверяйте знания.<br><em>Развивайтесь</em> каждый день.</h1><p>Удобная система онлайн-тестирования для студентов и преподавателей. Проходите тесты, отслеживайте результаты и управляйте проверкой знаний в одном месте.</p><div class="hero-actions"><a class="btn" href="{{ url_for('register') }}">Начать работу <span>→</span></a><a class="text-link" href="{{ url_for('login') }}">У меня уже есть аккаунт</a></div><div class="hero-stats"><div><b>24/7</b><small>Доступ к тестам</small></div><div><b>Авто</b><small>Проверка ответов</small></div><div><b>100%</b><small>Онлайн-формат</small></div></div></div>
+    <div class="hero-art"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="floating-card card-top"><span class="mini-icon purple">✓</span><div><b>Тест завершён</b><small>Результат сохранён</small></div><strong>+8</strong></div><div class="preview-card"><div class="preview-head"><span class="dots">● ● ●</span><span>Мой тест</span><span class="pill">В процессе</span></div><div class="preview-progress"><span></span></div><small class="muted">ВОПРОС 3 ИЗ 10</small><h3>Какой язык используется для создания веб-страниц?</h3><div class="fake-option selected">HTML <b>✓</b></div><div class="fake-option">Python</div><div class="fake-option">SQL</div><div class="preview-foot"><span>Осталось 12:45</span><span class="next-dot">→</span></div></div><div class="floating-card card-bottom"><span class="mini-icon green">↗</span><div><b>Ваш прогресс</b><small>Результаты под контролем</small></div></div></div>
+  </section>
+  <section class="features"><div><span class="feature-icon">▤</span><b>Удобные тесты</b><p>Все задания собраны в одном каталоге.</p></div><div><span class="feature-icon">◎</span><b>Мгновенные результаты</b><p>Автоматическая проверка ответов.</p></div><div><span class="feature-icon">▥</span><b>Контроль прогресса</b><p>История попыток и оценки.</p></div></section>
+  <footer class="landing-footer">© 2026 TestPoint · Система для проведения онлайн-тестирования</footer>
+</main>
+{% endblock %}

@@ -1,0 +1,5 @@
+{% extends "base.html" %}
+{% block title %}Результат — TestPoint{% endblock %}
+{% block body %}
+<div class="simple-page"><section class="result-card"><div class="result-check">✓</div><span class="eyebrow">ТЕСТ ЗАВЕРШЁН</span><h1>Ваш результат</h1><div class="score">{{ percent }}<small>%</small></div><p class="muted">{{ attempt.test.title }}</p><div class="score-bar"><span style="width: {{ percent }}%"></span></div><p>Правильных ответов: <b>{{ attempt.score }} из {{ attempt.total }}</b></p><a class="btn full" href="{{ url_for('dashboard') }}">Вернуться в кабинет →</a></section></div>
+{% endblock %}

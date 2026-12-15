@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}{{ 'Регистрация' if mode == 'register' else 'Вход' }} — TestPoint{% endblock %}
+{% block body %}
+<main class="auth-wrap"><a class="brand auth-brand" href="/"><span class="brand-mark">✓</span> TestPoint</a><section class="auth-card"><div class="auth-symbol">✓</div><h1>{{ 'Создать аккаунт' if mode == 'register' else 'С возвращением!' }}</h1><p>{{ 'Зарегистрируйтесь, чтобы начать работу с тестами.' if mode == 'register' else 'Войдите в систему онлайн-тестирования.' }}</p>
+<form method="post">
+{% if mode == 'register' %}<label>Ваше имя<input name="name" required placeholder="Например, Анна Иванова"></label>{% endif %}
+<label>Электронная почта<input type="email" name="email" required placeholder="name@example.com"></label>
+<label>Пароль<input type="password" name="password" required minlength="6" placeholder="Не менее 6 символов"></label>
+<button class="btn full" type="submit">{{ 'Зарегистрироваться' if mode == 'register' else 'Войти в аккаунт' }} →</button>
+</form>
+<div class="auth-switch">{% if mode == 'register' %}Уже есть аккаунт? <a href="{{ url_for('login') }}">Войти</a>{% else %}Нет аккаунта? <a href="{{ url_for('register') }}">Зарегистрироваться</a>{% endif %}</div>
+{% if mode == 'login' %}<div class="demo-hint"><b>Демо-доступ администратора</b><br>admin@example.com / admin123<br><b>Демо-доступ студента</b><br>student@example.com / student123</div>{% endif %}
+</section></main>
+{% endblock %}

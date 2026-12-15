@@ -1,0 +1,5 @@
+{% extends "base.html" %}
+{% block title %}Прохождение теста — TestPoint{% endblock %}
+{% block body %}
+<div class="simple-page wide"><a class="back-link" href="{{ url_for('dashboard') }}">← В кабинет</a><section class="form-card"><span class="eyebrow">ТЕСТИРОВАНИЕ</span><h1>{{ test.title }}</h1><p class="muted">Выберите один вариант ответа для каждого вопроса.</p><form method="post">{% for q in questions %}<div class="question-block"><h3>{{ loop.index }}. {{ q.text }}</h3>{% for o in q.options %}<label class="radio-option"><input type="radio" name="{{ q.id }}" value="{{ o.id }}" required><span>{{ o.text }}</span></label>{% endfor %}</div>{% else %}<p>В этом тесте пока нет вопросов.</p>{% endfor %}<button class="btn full form-submit" type="submit" onclick="return confirm('Завершить тест и отправить ответы?')">Завершить тестирование →</button></form></section></div>
+{% endblock %}
